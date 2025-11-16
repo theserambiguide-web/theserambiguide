@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Portofolio — Riezha Aulia Rahman</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#ff5a3c;
+      --accent-2:#7a4dff;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --card-bg:#f8f8fb;
+      --max-w:1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      font-family: Inter, system-ui;
+      margin:0;background:var(--bg);color:#111827;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{max-width:var(--max-w);margin:0 auto;padding:24px;}
+
+    /* HEADER */
+    header{
+      padding:20px 0;display:flex;
+      align-items:center;justify-content:space-between;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{
+      width:36px;height:36px;border-radius:6px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:800;
+    }
+    nav a{
+      margin-left:16px;color:var(--muted);
+      text-decoration:none;font-weight:600;
+      cursor:pointer;
+    }
+
+    .btn{
+      background:var(--accent);color:#fff;padding:10px 14px;
+      border-radius:12px;text-decoration:none;font-weight:700;
+      font-size:0.95rem;cursor:pointer;
+    }
+    .btn-ghost{
+      border:1px solid #eee;padding:8px 12px;border-radius:10px;color:var(--muted);
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;
+      gap:30px;align-items:center;padding:36px 0 12px;
+    }
+    .hero-left h1{
+      margin:0;font-family:Poppins;font-size:38px;line-height:1.05;
+    }
+    .hero-sub{color:var(--muted);margin-top:10px;font-size:0.98rem}
+
+    .hero-right{
+      width:100%;max-width:420px;height:420px;border-radius:16px;
+      overflow:hidden;background:linear-gradient(180deg,
+      rgba(122,77,255,0.18),rgba(255,90,60,0.08));
+      display:flex;align-items:center;justify-content:center;
+    }
+    .hero-right img{
+      width:100%;height:100%;object-fit:cover;
+      filter:grayscale(20%) contrast(95%);
+    }
+
+    /* HOBBY BADGES */
+    .hero-hero-badges{
+      margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;
+    }
+    .badge{
+      background:#111827;color:#fff;padding:10px 18px;
+      border-radius:999px;font-weight:700;font-size:0.85rem;
+    }
+
+    /* LEAD */
+    .lead{text-align:center;padding:32px 0}
+    .lead p{max-width:760px;margin:12px auto;color:var(--muted)}
+
+    /* TOOLS */
+    .tools{
+      display:flex;gap:18px;justify-content:center;
+      padding-bottom:34px;margin-top:-10px;
+    }
+    .tools img{height:34px;opacity:0.9;}
+
+    /* TAG STYLE */
+    .tag-row{
+      display:flex;gap:8px;flex-wrap:wrap;
+      padding:10px 14px 16px;
+    }
+    .tag{
+      background:#f3f4f6;color:#4b5563;
+      padding:6px 10px;font-size:0.75rem;border-radius:8px;
+      font-weight:600;
+    }
+
+    /* CAROUSEL */
+    .carousel-container{position:relative;overflow:hidden;margin-top:20px;}
+    .carousel-track{display:flex;gap:18px;transition:transform 0.35s ease-in-out;}
+
+    .project-card{
+      min-width:calc(25% - 14px);background:#fff;
+      border-radius:14px;overflow:hidden;
+      cursor:pointer;border:1px solid #f1f1f3;
+      box-shadow:0 6px 20px rgba(16,24,40,0.06);
+    }
+    .project-card .thumb{width:100%;height:150px;overflow:hidden;background:#f3f3f3}
+    .project-card .thumb img{width:100%;height:100%;object-fit:cover}
+    .project-card .title{padding:14px;font-weight:600;font-size:0.92rem}
+
+    .carousel-btn{
+      position:absolute;top:40%;transform:translateY(-50%);
+      background:#111827;color:#fff;border:none;
+      padding:10px 16px;border-radius:50%;font-size:18px;
+      cursor:pointer;z-index:10;
+    }
+    .carousel-btn.prev{left:-10px}
+    .carousel-btn.next{right:-10px}
+
+    @media(max-width:800px){
+      .project-card{min-width:60%}
+    }
+    /* ABOUT POPUP (NEW STYLE) */
+    .modal-bg{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.5);display:none;
+      align-items:center;justify-content:center;z-index:999;
+    }
+
+    .about-box{
+      width:90%;max-width:780px;background:#fff;border-radius:18px;
+      overflow:hidden;position:relative;
+    }
+
+    .about-content{
+      display:flex;gap:24px;padding:30px;
+    }
+
+    .about-right{
+      width:260px;height:300px;border-radius:14px;overflow:hidden;
+    }
+
+    .traits-section{
+      background:#111;color:white;padding:16px 24px;
+    }
+
+    .traits-title{
+      font-weight:700;margin-bottom:10px;
+    }
+
+    .traits-row span{
+      background:#222;padding:6px 12px;border-radius:6px;
+      margin-right:8px;font-size:12px;
+    }
+
+    .info-box{
+      display:flex;justify-content:space-between;
+      background:#e5e5e5;padding:20px 24px;
+      border-radius:0 0 18px 18px;
+    }
+
+    .modal-close{
+      position:absolute;top:12px;right:16px;
+      font-size:24px;color:#555;font-weight:700;cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <div style="font-weight:800">Riezha Aulia Rahman</div>
+        <div style="color:var(--muted);font-size:0.85rem">
+          Digital Office Administration VIII Trainee — BPVP Banda Aceh
+        </div>
+      </div>
+    </div>
+
+  </header>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div style="color:var(--muted);font-weight:600">Hi Folks! I'm Rija</div>
+      <h1>Administration & Digital Office<br/>Trainee</h1>
+      <div class="hero-sub">
+        Mengembangkan keterampilan administrasi digital, pengolahan dokumen,
+        manajemen data, dan workflow perkantoran modern.
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:12px">
+        <a class="btn" href="#projects">View Projects →</a>
+        <a class="btn-ghost openAbout">About Me</a>
+      </div>
+
+      <div class="hero-hero-badges">
+        <div class="badge">Esport Enthusiast</div>
+        <div class="badge">Tennis</div>
+        <div class="badge">Gaming</div>
+        <div class="badge">Graphic Design</div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="https://i.imgur.com/idxpBLO.png">
+    </div>
+  </section>
+
+  <!-- LEAD -->
+  <section class="lead">
+    <h2>“Learning Digital Office Skills that <span style="color:var(--accent-2)">Matter.</span>”</h2>
+    <p>
+      Hello—I'm Rija, peserta Digital Office Administration VIII di BPVP Banda Aceh.
+      Saya mempelajari pengolahan dokumen, administrasi digital, pengelolaan data,
+      dan workflow perkantoran modern.
+    </p>
+  </section>
+
+  <!-- TOOLS -->
+  <div class="tools">
+    <img src="https://www.gstatic.com/images/branding/product/1x/docs_2020q4_48dp.png">
+    <img src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png">
+    <img src="https://www.gstatic.com/images/branding/product/1x/forms_2020q4_48dp.png">
+    <img src="https://www.gstatic.com/images/branding/product/1x/sites_2020q4_48dp.png">
+    <img src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png">
+  </div>
+
+  <!-- PROJECT SHOWCASE -->
+  <section id="projects">
+    <h3 style="text-align:center;">✨ Projects Showcase ✨</h3>
+
+    <div class="carousel-container">
+      <button class="carousel-btn prev">❮</button>
+
+      <div class="carousel-track">
+
+        <!-- PROJECT CARDS (1–9) -->
+        <!-- 1 -->
+       <div class="project-card" 
+     data-target="https://sites.google.com/view/riezhaauliarahman/project/1-menerapkan-prosedur-keselamatan-dan-kesehatan-kerja-perkantoran">
+
+  <div class="thumb">
+    <img src="https://i.imgur.com/iLedU0D.png">
+  </div>
+
+  <div class="title">01. Menerapkan Prosedur K3 Perkantoran</div>
+
+  <div class="tag-row">
+    <div class="tag">K3</div>
+    <div class="tag">Safety</div>
+    <div class="tag">Procedure</div>
+  </div>
+
+</div>
+
+        <!-- 2 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/2-mengoperasikan-aplikasi-perangkat-lunak">
+          <div class="thumb"><img src="https://i.imgur.com/4bGmoqZ.png"></div>
+          <div class="title">02. Aplikasi Perangkat Lunak</div>
+          <div class="tag-row">
+            <div class="tag">Software</div>
+            <div class="tag">Office Tools</div>
+            <div class="tag">Operation</div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/3-menggunakan-aplikasi-berbasis-internet">
+          <div class="thumb"><img src="https://i.imgur.com/fGfRXEz.png"></div>
+          <div class="title">03. Aplikasi Berbasis Internet</div>
+          <div class="tag-row">
+            <div class="tag">Internet</div>
+            <div class="tag">Email</div>
+            <div class="tag">Online Tools</div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/4-mengembangkan-data-informasi-di-alat-pengolah-data-dan-angka-database">
+          <div class="thumb"><img src="https://i.imgur.com/EfqzSAg.png"></div>
+          <div class="title">04. Data & Informasi (Database)</div>
+          <div class="tag-row">
+            <div class="tag">Spreadsheet</div>
+            <div class="tag">Database</div>
+            <div class="tag">Data Entry</div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/5-mengelola-kas-kecil">
+          <div class="thumb"><img src="https://i.imgur.com/dt75SBw.png"></div>
+          <div class="title">05. Mengelola Kas Kecil</div>
+          <div class="tag-row">
+            <div class="tag">Cash</div>
+            <div class="tag">Finance</div>
+            <div class="tag">Admin</div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/6-menciptakan-surat-dan-lembar-kerja-sederhana">
+          <div class="thumb"><img src="https://i.imgur.com/96pWbtT.png"></div>
+          <div class="title">06. Surat & Lembar Kerja</div>
+          <div class="tag-row">
+            <div class="tag">Docs</div>
+            <div class="tag">Formatting</div>
+            <div class="tag">Admin</div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/7-menangani-penerimaan-dan-pengiriman-dokumen">
+          <div class="thumb"><img src="https://i.imgur.com/itPz0LX.png"></div>
+          <div class="title">07. Pengiriman & Penerimaan</div>
+          <div class="tag-row">
+            <div class="tag">Mail</div>
+            <div class="tag">Filing</div>
+            <div class="tag">Workflow</div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/8-mengelola-arsip">
+          <div class="thumb"><img src="https://i.imgur.com/1dlujAc.png"></div>
+          <div class="title">08. Mengelola Arsip</div>
+          <div class="tag-row">
+            <div class="tag">Archive</div>
+            <div class="tag">Filing System</div>
+            <div class="tag">Management</div>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="project-card" data-target="https://sites.google.com/view/riezhaauliarahman/project/9-mengoperasikan-sistem-informasi">
+          <div class="thumb"><img src="https://i.imgur.com/g8KxNIi.png"></div>
+          <div class="title">09. Sistem Informasi</div>
+          <div class="tag-row">
+            <div class="tag">Information System</div>
+            <div class="tag">Office System</div>
+            <div class="tag">Digital Processing</div>
+          </div>
+        </div>
+
+        <!-- 4 CLONES (ONLY TITLE + IMAGE, NO WRONG LABELS) -->
+        <div class="project-card">
+          <div class="thumb"><img src="https://i.imgur.com/iLedU0D.png"></div>
+          <div class="title">01. Menerapkan Prosedur K3 Perkantoran</div>
+          <div class="tag-row"><div class="tag">K3</div></div>
+        </div>
+
+        <div class="project-card">
+          <div class="thumb"><img src="https://i.imgur.com/4bGmoqZ.png"></div>
+          <div class="title">02. Aplikasi Perangkat Lunak</div>
+          <div class="tag-row"><div class="tag">Software</div></div>
+        </div>
+
+        <div class="project-card">
+          <div class="thumb"><img src="https://i.imgur.com/fGfRXEz.png"></div>
+          <div class="title">03. Aplikasi Internet</div>
+          <div class="tag-row"><div class="tag">Internet</div></div>
+        </div>
+
+        <div class="project-card">
+          <div class="thumb"><img src="https://i.imgur.com/EfqzSAg.png"></div>
+          <div class="title">04. Database</div>
+          <div class="tag-row"><div class="tag">Data</div></div>
+        </div>
+
+      </div>
+
+      <button class="carousel-btn next">❯</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ABOUT POPUP (NEW FULL VERSION) -->
+<div class="modal-bg" id="aboutModal">
+  <div class="about-box">
+
+    <span class="modal-close" id="closeModal">×</span>
+
+    <div class="about-content">
+      <div class="about-left">
+        <h1>Hello! I'm<br><b>Rija</b></h1>
+        <p>
+          Saya seorang peserta Digital Office Administration VIII
+          dengan minat pada administrasi digital, workflow,
+          arsip, dan aplikasi Google Workspace.
+        </p>
+
+        <div style="margin-top:14px;display:flex;gap:12px;">
+          <a href="mailto:riezhaauliarahman.doa8@gmail.com">
+            <img src="https://cdn-icons-png.flaticon.com/512/542/542638.png" width="26">
+          </a>
+          <a href="https://instagram.com/riiezhaaulia">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" width="26">
+          </a>
+          <a href="https://linkedin.com">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="26">
+          </a>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <img src="https://i.imgur.com/50D5ExV.png" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+
+    <div class="traits-section">
+      <div class="traits-title">BEHAVIOR TRAITS</div>
+      <div class="traits-row">
+        <span>Passionate</span>
+        <span>Calm</span>
+        <span>Friendly</span>
+        <span>Focused</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div><b>Age</b><br>25</div>
+      <div><b>Status</b><br>Open To Work</div>
+      <div><b>Location</b><br>Banda Aceh</div>
+      <div><b>Job Title</b><br>Trainee</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER FINAL -->
+<footer style="margin-top:60px;">
+
+  <!-- BLACK TOP BAR -->
+  <div style="
+      background:#1a1a1a;
+      padding:20px 50px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    ">
+
+    <!-- LEFT LOGO -->
+    <img src="https://i.imgur.com/LzvfDuc.png" 
+         alt="BPVP Logo"
+         style="width:150px;height:108px;object-fit:contain;">
+
+    <!-- SOCIAL ICONS -->
+    <div style="display:flex;gap:16px;">
+
+      <!-- EMAIL -->
+      <a href="mailto:your.email@gmail.com"
+         style="width:42px;height:42px;background:#333;border-radius:8px;
+                display:flex;align-items:center;justify-content:center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/542/542638.png"
+             style="filter:brightness(0) invert(1);width:22px;">
+      </a>
+
+      <!-- INSTAGRAM -->
+      <a href="https://instagram.com/" target="_blank"
+         style="width:42px;height:42px;background:#333;border-radius:8px;
+                display:flex;align-items:center;justify-content:center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png"
+             style="filter:brightness(0) invert(1);width:22px;">
+      </a>
+
+      <!-- LINKEDIN -->
+      <a href="https://linkedin.com/" target="_blank"
+         style="width:42px;height:42px;background:#333;border-radius:8px;
+                display:flex;align-items:center;justify-content:center;">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+             style="filter:brightness(0) invert(1);width:22px;">
+      </a>
+
+    </div>
+  </div>
+
+  <!-- RED COPYRIGHT BAR -->
+  <div style="
+      background:#ff5a3c;
+      padding:12px 0;
+      text-align:center;
+      color:#fff;
+      font-weight:600;
+    ">
+    Copyright © 2025 — All Rights Reserved
+  </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+/* OPEN MODAL */
+const modal = document.getElementById("aboutModal");
+const openBtns = document.querySelectorAll(".openAbout");
+const closeModal = document.getElementById("closeModal");
+
+openBtns.forEach(btn=>{
+  btn.addEventListener("click",()=>{ modal.style.display="flex"; });
+});
+closeModal.addEventListener("click",()=>{ modal.style.display="none"; });
+window.addEventListener("click",(e)=>{
+  if(e.target===modal){ modal.style.display="none"; }
+});
+
+/* CAROUSEL SCRIPT */
+const track=document.querySelector('.carousel-track');
+const prev=document.querySelector('.prev');
+const next=document.querySelector('.next');
+const cards=document.querySelectorAll('.project-card');
+
+let index=0;
+const gap=18;
+function updateWidth(){
+  return cards[0].offsetWidth+gap;
+}
+let cardWidth=updateWidth();
+
+window.addEventListener('resize',()=>{ cardWidth=updateWidth(); });
+
+next.addEventListener('click',()=>{
+  index++;
+  track.style.transition="transform 0.35s ease-in-out";
+  track.style.transform=`translateX(-${index*cardWidth}px)`;
+
+  if(index>=cards.length-4){
+    setTimeout(()=>{
+      track.style.transition="none";
+      index=0;
+      track.style.transform="translateX(0px)";
+    },360);
+  }
+});
+
+prev.addEventListener('click',()=>{
+  if(index===0){
+    track.style.transition="none";
+    index=cards.length-5;
+    track.style.transform=`translateX(-${index*cardWidth}px)`;
+  }
+  setTimeout(()=>{
+    track.style.transition="transform 0.35s ease-in-out";
+    index--;
+    track.style.transform=`translateX(-${index*cardWidth}px)`;
+  },20);
+});
+
+/* CARD CLICK */
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const target = card.dataset.target;
+    if (!target) return;
+    window.open(target, "_blank");  // buka di tab baru
+  });
+});
+
+  /* SMOOTH SCROLL FOR "VIEW PROJECTS" BUTTON */
+document.querySelector('.btn[href="#projects"]').addEventListener("click", function(e){
+  e.preventDefault();
+  document.querySelector("#projects").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+</script>
+  
+
+</body>
+</html>
